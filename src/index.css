@@ -1,0 +1,394 @@
+/* =========================================
+   1. "ULTRA-PREMIUM" BRANDING & VARS
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+  /* --- Palette: The "Onyx & Gold" Collection --- */
+  --color-primary: #1a1a1a;       /* Onyx Black (Not harsh black) */
+  --color-primary-light: #2c2c2c; /* Charcoal */
+  
+  /* Metallic Gold Gradient (Simulates sheen) */
+  --gradient-gold: linear-gradient(135deg, #D4AF37 0%, #B4922F 100%);
+  --color-gold: #D4AF37;
+  
+  --color-bg-body: #F9F9F7;       /* "Bone" White (Warmer than stark white) */
+  --color-bg-sidebar: #121212;    /* Matte Black */
+  --color-card: #FFFFFF;
+  
+  /* --- Typography --- */
+  --font-heading: 'Cormorant Garamond', serif; /* Elegant, tall serif */
+  --font-body: 'Montserrat', sans-serif;       /* Clean, modern sans */
+
+  /* --- Depth & Elevation --- */
+  --shadow-soft: 0 10px 40px -10px rgba(0,0,0,0.08);
+  --shadow-hover: 0 20px 50px -10px rgba(0,0,0,0.15);
+  
+  /* --- Animation --- */
+  --transition-speed: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* =========================================
+   2. GLOBAL RESET & ANIMATION
+   ========================================= */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-bg-body);
+  color: var(--color-primary-light);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Smooth Fade-in for Main Content */
+main {
+  animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#root { display: flex; min-height: 100vh; }
+
+/* =========================================
+   3. SIDEBAR (The "Concierge" Look)
+   ========================================= */
+.main-nav {
+  width: 280px;
+  background-color: var(--color-bg-sidebar);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding-top: 40px;
+  box-shadow: 10px 0 40px rgba(0,0,0,0.1);
+  z-index: 100;
+}
+
+/* Branding Area (Optional, implies logo) */
+.main-nav::before {
+  content: "HMS LUXE";
+  font-family: var(--font-heading);
+  color: var(--color-gold);
+  font-size: 24px;
+  text-align: center;
+  letter-spacing: 4px;
+  margin-bottom: 50px;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  padding-bottom: 20px;
+  margin-left: 30px;
+  margin-right: 30px;
+}
+
+.main-nav a {
+  color: #888;
+  text-decoration: none;
+  padding: 18px 40px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: var(--transition-speed);
+  border-right: 3px solid transparent; /* Right border for elegance */
+  border-left: none;
+}
+
+.main-nav a:hover {
+  color: #fff;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.03) 100%);
+  padding-left: 45px; /* Slight slide animation */
+}
+
+.main-nav a.active {
+  color: var(--color-gold);
+  border-right-color: var(--color-gold);
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0) 0%, rgba(212, 175, 55, 0.1) 100%);
+}
+
+/* =========================================
+   4. HEADER & CONTENT (Airy & Spacious)
+   ========================================= */
+header {
+  background-color: transparent; /* Seamless blend */
+  padding: 30px 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  font-family: var(--font-heading);
+  font-size: 50px;
+  color: var(--color-primary);
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+main {
+  flex-grow: 1;
+  padding: 20px 50px 50px 50px; /* More breathing room */
+}
+
+/* Section Titles */
+main h2, .dashboard-header h2 {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+  font-size: 32px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.date-display {
+  font-family: var(--font-body);
+  color: #999;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   5. DASHBOARD CARDS (Float & Depth)
+   ========================================= */
+.dashboard-container { max-width: 1400px; margin: 0 auto; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+  margin-bottom: 50px;
+}
+
+.stat-card {
+  background: var(--color-card);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition-speed);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.03);
+}
+/* =========================================
+   Dashboard Header Lines
+   ========================================= */
+
+/* =========================================
+   Dashboard Header: The Sandwich Look
+   ========================================= */
+
+.dashboard-header {
+  /* 1. Flex layout to keep Title left and Date right */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  /* 2. THE LONG BLACK LINES */
+  border-top: 2px solid #000;    /* Line Above */
+  border-bottom: 2px solid #000; /* Line Below */
+
+  /* 3. Spacing to make it look elegant */
+  padding-top: 20px;     /* Space between top line and text */
+  padding-bottom: 20px;  /* Space between text and bottom line */
+  margin-bottom: 40px;   /* Push the rest of the page down */
+}
+
+/* Optional: Ensure the Date aligns nicely */
+.dashboard-header .date-display {
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Subtle gold line on top of all cards for unity */
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 4px;
+  background: var(--color-bg-body); /* Default hidden */
+  transition: var(--transition-speed);
+}
+
+/* Hover effect reveals color */
+.stat-card.blue:hover::after { background: #4A6FA5; }
+.stat-card.green:hover::after { background: var(--gradient-gold); }
+.stat-card.orange:hover::after { background: #E08E45; }
+.stat-card.red:hover::after { background: #A64444; }
+
+.stat-card h3 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #999;
+  margin: 0;
+}
+
+.stat-card .stat-number {
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  color: var(--color-primary);
+  margin-top: 5px;
+  line-height: 1;
+}
+
+/* =========================================
+   6. TABLES (Clean Minimalism)
+   ========================================= */
+.dashboard-split-view {
+  display: grid;
+  grid-template-columns: 2.5fr 1fr;
+  gap: 40px;
+}
+
+.recent-activity-section, .quick-actions-section {
+  background: var(--color-card);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+}
+
+.dashboard-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 15px; /* Spacing between rows */
+  margin-top: 10px;
+}
+
+.dashboard-table th {
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #aaa;
+  padding: 0 20px;
+}
+
+.dashboard-table td {
+  background-color: #FAFAFA; /* Very light grey row bg */
+  padding: 20px;
+  font-size: 14px;
+  border-top: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.dashboard-table tr td:first-child { border-left: 1px solid #f0f0f0; border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+.dashboard-table tr td:last-child { border-right: 1px solid #f0f0f0; border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+
+.dashboard-table tr:hover td {
+  background-color: #fff;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  transform: scale(1.01);
+  transition: all 0.2s ease;
+}
+
+/* Status Badges */
+.status-badge {
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.status-badge.confirmed { background: #E3F0EA; color: #3D6B53; }
+.status-badge.pending { background: #FCF7E8; color: #9E7C33; }
+.status-badge.checked-in { background: #E6EEF5; color: #4A6FA5; }
+
+/* =========================================
+   7. BUTTONS & INPUTS (Metallic Feel)
+   ========================================= */
+.action-buttons { display: flex; flex-direction: column; gap: 20px; }
+
+.action-btn, button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: var(--transition-speed);
+  border: none;
+  cursor: pointer;
+}
+
+/* The Gold Button */
+.action-btn.primary, button[type="submit"] {
+  background: var(--gradient-gold);
+  color: white;
+  box-shadow: 0 10px 20px -5px rgba(212, 175, 55, 0.4);
+}
+
+.action-btn.primary:hover, button[type="submit"]:hover {
+  box-shadow: 0 15px 25px -5px rgba(212, 175, 55, 0.6);
+  transform: translateY(-2px);
+}
+
+/* The Ghost Button */
+.action-btn.secondary, .edit-btn, .delete-btn {
+  background: transparent;
+  border: 1px solid #ddd;
+  color: #666;
+}
+
+.action-btn.secondary:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  background: #fff;
+}
+
+/* Inputs */
+input, select {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-bottom: 2px solid #eee; /* Underline style only */
+  background-color: transparent;
+  font-family: var(--font-body);
+  font-size: 16px;
+  transition: all 0.3s;
+  border-radius: 0; /* Flat */
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-bottom-color: var(--color-gold);
+  background: rgba(255,255,255,0.5);
+}
+
+label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #aaa;
+  margin-bottom: 10px;
+  display: block;
+}
+
+/* =========================================
+   8. MEDIA QUERIES
+   ========================================= */
+@media (max-width: 900px) {
+  .dashboard-split-view { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .main-nav { width: 0; padding: 0; overflow: hidden; } /* Hide sidebar on mobile for now */
+  main { padding: 20px; }
+}
